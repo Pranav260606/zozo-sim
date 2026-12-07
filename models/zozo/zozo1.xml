@@ -1,0 +1,80 @@
+<CodeBlock language="xml" editable>
+<mujoco model="zozo_robot">
+  <compiler angle="radian" autolimits="true"/>
+
+
+  <option timestep="0.01" gravity="0 0 -9.81"/>
+
+
+  <visual>
+    <headlight diffuse="0.8 0.8 0.8" ambient="0.3 0.3 0.3"/>
+  </visual>
+
+
+  <default>
+    <joint damping="0.5"/>
+    <geom friction="1.2 0.1 0.1" condim="3"/>
+    <motor ctrllimited="true" ctrlrange="-5 5"/>
+  </default>
+
+
+  <worldbody>
+    <light pos="0 0 4" dir="0 0 -1"/>
+
+
+<geom name="floor" type="plane"
+          pos="0 0 0" size="10 10 0.1"
+          rgba="0.75 0.75 0.75 1"/>
+
+<body name="base" pos="0 0 0.18">
+<freejoint/>
+
+<geom name="chassis" type="box"
+            size="0.15 0.12 0.06"
+            mass="4"
+            rgba="0.1 0.3 0.8 1"/>
+
+<geom name="camera_mount" type="box"
+            pos="0.11 0 0.075"
+            size="0.035 0.035 0.025"
+            mass="0.1"
+            rgba="0.15 0.15 0.15 1"/>
+
+<body name="left_wheel" pos="0 0.13 -0.08">
+<joint name="left_wheel_joint"
+               type="hinge" axis="0 1 0"/>
+<geom name="left_wheel_geom"
+              type="cylinder"
+              size="0.05 0.018"
+              mass="0.5"
+              euler="1.5707963 0 0"
+              rgba="0.1 0.1 0.1 1"/>
+</body>
+
+<body name="right_wheel" pos="0 -0.13 -0.08">
+<joint name="right_wheel_joint"
+               type="hinge" axis="0 1 0"/>
+<geom name="right_wheel_geom"
+              type="cylinder"
+              size="0.05 0.018"
+              mass="0.5"
+              euler="1.5707963 0 0"
+              rgba="0.1 0.1 0.1 1"/>
+</body>
+
+<body name="caster" pos="-0.11 0 -0.115">
+<geom name="caster_geom" type="sphere"
+              size="0.025" mass="0.15"
+              rgba="0.2 0.2 0.2 1"/>
+</body>
+</body>
+</worldbody>
+
+  <actuator>
+    <motor name="left_motor"
+           joint="left_wheel_joint" gear="1"/>
+    <motor name="right_motor"
+           joint="right_wheel_joint" gear="1"/>
+  </actuator>
+</mujoco>
+</CodeBlock>
